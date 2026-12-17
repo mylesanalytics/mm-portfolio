@@ -4,16 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1214">
-<meta name="description" content="Myles Magee: data science student at Oregon State, focused on basketball analytics beyond the box score.">
-<meta property="og:title" content="Myles Magee — Beyond the Box Score">
-<meta property="og:description" content="I don't just want to know what happened on the court. I want to understand why it happened.">
+<meta name="description" content="Myles Magee's basketball philosophy: invisible player influence, team context, roster fit, and the economics of winning.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script defer src="assets/site.js"></script>
-<title>Myles Magee — Basketball Analytics &amp; Data Science</title>
+<title>48 Minutes of Chaotic Synchrony — Myles Magee</title>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -22,142 +20,121 @@
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="Myles Magee home"><span class="brand-mark">MM<span>.</span></span>Myles Magee</a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="#projects">Projects</a>
-      <a href="philosophy.html">Essay</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="philosophy.html" aria-current="page">Essay</a>
       <a href="Myles_Magee_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
     </nav>
   </div>
 </header>
 
-<main id="main">
-  <section class="hero container">
-    <div>
-      <h1>Beyond the <em>box score.</em></h1>
-      <p class="lead">I don't just want to know what happened on the court. I want to understand why it happened, who influenced it, and how much that influence contributed to the outcome.</p>
-      <p class="meta">B.S. Data Science, Oregon State University (expected Fall 2029) · Co-founder, Corner League</p>
-    </div>
-    <figure class="art hero-art"><img src="assets/images/mavericks-poster.png" alt="Blue-and-gold basketball artwork of a player shooting" fetchpriority="high"></figure>
-  </section>
-
-  <section class="section container split" id="approach">
-    <h2>How I see the game</h2>
-    <div class="prose">
-      <p>To me, basketball is 48 minutes of beautiful "chaotic synchrony." In the midst of all that chaos, it remains the ultimate team sport.</p>
-      <p>When a player draws a double-team, it creates an advantage for the offense. But how much of an advantage? One decision creates another, which creates another, and suddenly the entire possession has been influenced by an action that might never appear in the box score.</p>
-      <p>These are the situations that traditional statistics don't fully capture.</p>
-    </div>
-  </section>
-
-  <section class="section container split">
-    <h2>What I want to answer</h2>
-    <ol class="points">
-      <li><strong>Influence.</strong> How much a player's offensive and defensive effectiveness influences the performance of the teammates around them.</li>
-      <li><strong>Fit.</strong> Which players are undervalued or overvalued relative to a specific team's system, roster construction, and style of basketball.</li>
-      <li><strong>Value.</strong> Which player's contributions are projected to generate the greatest improvement in the team's performance relative to the resources required to acquire him.</li>
-    </ol>
-  </section>
-
-  <section class="section container" id="example">
-    <div class="split">
-      <h2>A possession, unpacked</h2>
-      <p class="prose-one">A ball handler draws a double-team. Step through it. <span class="note">Concept only, not actual tracking data.</span></p>
-    </div>
-    <div class="example-card">
-      <div class="example-controls">
-        <div class="steps" role="group" aria-label="Basketball possession stages">
-          <button type="button" class="step-button active" data-step="0" aria-pressed="true"><span>01</span> Double-team</button>
-          <button type="button" class="step-button" data-step="1" aria-pressed="false"><span>02</span> Rotation</button>
-          <button type="button" class="step-button" data-step="2" aria-pressed="false"><span>03</span> Second opening</button>
-          <button type="button" class="step-button" data-step="3" aria-pressed="false"><span>04</span> Who gets credit?</button>
-        </div>
-        <p class="example-readout" id="step-description" aria-live="polite">Two defenders commit to the ball handler. Somewhere else, a teammate now has more room to act.</p>
-      </div>
-      <div class="court-frame">
-        <svg id="play-court" role="img" aria-label="Half-court diagram with five offensive players in orange and five defenders in blue, changing position through the possession" viewBox="0 0 620 452">
-          <defs>
-            <pattern id="courtdots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#7a7b75" opacity=".24"/></pattern>
-            <marker id="passarrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#f15b34"/></marker>
-          </defs>
-          <rect width="620" height="452" fill="#14181b"/><rect width="620" height="452" fill="url(#courtdots)"/>
-          <g fill="none" stroke="#4d565e" stroke-width="2"><path d="M42 24 H578 V426 H42 Z"/><path d="M228 24 V192 H392 V24"/><path d="M228 192 A82 82 0 0 0 392 192" stroke-dasharray="7 8"/><path d="M128 24 V111 A182 182 0 0 0 492 111 V24"/><circle cx="310" cy="73" r="17"/><path d="M274 45 H346"/><path d="M42 382 H578"/></g>
-          <g fill="none" stroke="#f15b34" stroke-width="3.5" stroke-dasharray="9 7" marker-end="url(#passarrow)"><path id="play-path" d="M445 285 L330 242"/></g>
-          <g>
-            <g class="player offensive" data-player="o1" transform="translate(445 285)"><circle r="18"/><text>1</text></g>
-            <g class="player offensive" data-player="o2" transform="translate(192 284)"><circle r="18"/><text>2</text></g>
-            <g class="player offensive" data-player="o3" transform="translate(155 126)"><circle r="18"/><text>3</text></g>
-            <g class="player offensive" data-player="o4" transform="translate(440 126)"><circle r="18"/><text>4</text></g>
-            <g class="player offensive" data-player="o5" transform="translate(313 194)"><circle r="18"/><text>5</text></g>
-            <g class="player defensive" data-player="d1" transform="translate(415 247)"><circle r="18"/><text>1</text></g>
-            <g class="player defensive" data-player="d2" transform="translate(488 294)"><circle r="18"/><text>2</text></g>
-            <g class="player defensive" data-player="d3" transform="translate(197 158)"><circle r="18"/><text>3</text></g>
-            <g class="player defensive" data-player="d4" transform="translate(433 164)"><circle r="18"/><text>4</text></g>
-            <g class="player defensive" data-player="d5" transform="translate(310 142)"><circle r="18"/><text>5</text></g>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <section class="section container split">
-    <h2>Where I'm headed</h2>
-    <div class="prose">
-      <p>One of my biggest career goals is to work in basketball analytics, ideally with an NBA organization. I want to learn how to measure a player's influence and eventually develop models that help teams evaluate player impact and roster fit.</p>
-      <ul class="milestones">
-        <li><span>2027</span>Publish a reproducible basketball analysis using real play-by-play data, with clear visuals and documented code.</li>
-        <li><span>2028</span>Two additional projects, and apply for research or internships, including OSU's URSA Engage program.</li>
-        <li><span>2029</span>A portfolio that shows how I approach questions, test conclusions, and communicate what I find.</li>
-      </ul>
-      <figure class="art inline-art"><img src="assets/images/tatum-motion.png" alt="Basketball artwork of a player in motion with layered purple and blue geometry" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <section class="section container split" id="projects">
-    <h2>Projects</h2>
-    <ul class="projects">
-      <li>
-        <h3><a href="https://github.com/MylesM18/Harness" target="_blank" rel="noopener noreferrer">HARNESS: AI evaluation benchmark ↗</a></h3>
-        <p>Designed a benchmark spanning 560 dialogues to measure how AI responses change when a user repeatedly challenges them, with metrics to track dropped counterarguments and shifts in reasoning.</p>
-        <span class="tag">Python</span>
-      </li>
-      <li>
-        <h3>NFL attendance visualization</h3>
-        <p>Filtered NFL attendance records, standardized team labels and plotted a heatmap to compare attendance patterns across teams and seasons.</p>
-        <span class="tag">R · tidyverse · ggplot2</span>
-      </li>
-      <li>
-        <h3><a href="#example">Basketball spatial analytics ↑</a></h3>
-        <p>Planned research on how player movement, spacing, defensive positioning and off-ball interactions explain influence beyond the box score.</p>
-        <span class="tag">Planned</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="section container split">
-    <h2>Skills</h2>
-    <dl class="skills">
-      <dt>Current</dt><dd>R (tidyverse, ggplot2), Python (pandas, NumPy, Matplotlib), SQL and PostgreSQL, Git and GitHub. Data cleaning, exploratory analysis, visualization and reporting.</dd>
-      <dt>Learning</dt><dd>Statistical modeling, machine learning, predictive analytics, reproducible research and spatial data analysis.</dd>
-    </dl>
-  </section>
-
-  <section class="section container split" id="contact">
-    <h2>Contact</h2>
-    <div class="prose">
-      <p>For research or internship opportunities, connect with me on LinkedIn.</p>
-      <p class="links">
-        <a href="https://www.linkedin.com/in/mylesmagee711/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="https://github.com/mylesanalytics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="Myles_Magee_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF) ↗</a>
-        <a href="philosophy.html">Read my full essay →</a>
-      </p>
-    </div>
-  </section>
+<main id="main" class="container essay">
+<a class="back-link" href="index.html">← Back</a>
+<h1>48 minutes of <em>chaotic synchrony.</em></h1>
+<p class="meta">By Myles Magee</p>
+<section class="chapter" id="invisible-assist"><h2>The invisible assist</h2>
+<p>The game of basketball is not what you think it is. It's not what the box score tells you, nor is it what those highlight reels we've become so obsessed with show us. To me, it's 48 minutes of beautiful "chaotic synchrony." I say beautiful because the dopamine rush, mixed with our natural competitive spirit, makes experiencing this game unlike anything else. Yet, in the midst of all that chaos, basketball remains the ultimate team sport, and I believe anyone who doesn't view it that way is missing something fundamental about the game.</p>
+<p>Maybe it's all the one-on-ones we've grown accustomed to seeing and/or being apart of, that have our minds so fixated on the individual player. Whatever the reason, I think we've become too focused on individual performances and not nearly focused enough on how those performances influence everything happening around them.</p>
+<p>I want to detail my philosophy on the game of basketball and explain what's driving the work within my portfolio. My goal is to uncover the interconnected pieces of the game that unfold on the court and, more importantly, find ways to quantify the actual value each player contributes to their team's success.</p>
+<p>Let me give you an example.</p>
+<p>An All-Star player like Luka Dončić gets pressured while bringing the ball up the court following an inbound pass. Once he crosses half-court, he's met with a double-team. Now, naturally, this creates an opportunity for someone else on his team to get open. With Luka's size, court vision, and height advantage over most guards defending him, he's capable of making an effective pass to that open teammate.</p>
+<p>That player now has a greater opportunity to make a high-percentage play, whether it's an open shot, a drive to the basket, or another pass that leads to an even better scoring opportunity. Essentially, Luka's presence and the defensive attention he commands have created a situation in which his teammates can operate more efficiently.</p>
+<p>Now, we all understand that when a player draws a double-team, it can create an advantage for the offense and a disadvantage for the defense. But here's my question: How much of an advantage? And how much of a disadvantage?</p>
+<p>Well, that depends on several variables.</p>
+<p>It depends on the player being doubled, the two defenders applying the pressure, the teammate who's been freed up, and the help defender responsible for rotating over to cover that open player. But what happens when that rotation creates another mismatch? Now another defender has to help, which creates another opportunity somewhere else on the floor, and so on and so forth.</p>
+<p>One decision creates another, which creates another, and suddenly the entire possession has been influenced by an action that might never appear in the box score.</p>
+<p>These are the situations that traditional statistics don't fully capture.</p>
+<p>And because of that, when people look at box scores or listen to media discussions built primarily around individual statistics, I believe it can lead to misguided narratives and a misunderstanding of how teams actually win basketball games.</p>
+</section>
+<section class="chapter" id="defensive-influence"><h2>Defense as influence</h2>
+<p>Now, let's look at the defensive side of the ball, because I believe this is where things become even more interesting.</p>
+<p>How do we quantify the actual value of a player's defensive contributions, particularly when that player is part of a highly efficient defensive team?</p>
+<p>Let's take Draymond Green, for example.</p>
+<p>Green is known for his ability to defend multiple positions, recognize offensive actions, communicate defensive assignments, and provide help defense. But how much do his teammates benefit from his presence? And to what extent is their individual defensive effectiveness being enhanced simply because Green is on the floor?</p>
+<p>Let's say Steph Curry is guarding Shai Gilgeous-Alexander. SGA is surveying the floor, trying to determine his next move. But here's the interesting part: SGA's decision might not be based entirely on Steph, the player directly guarding him. Instead, he might be paying just as much attention to where Draymond Green is positioned.</p>
+<p>Does he attack Steph off the dribble? Does he try to draw Green into helping, potentially creating an opportunity for a teammate? Or does Green's positioning discourage that drive altogether, forcing SGA into an entirely different decision?</p>
+<p>Let's say SGA attempts to initiate an action that draws Green's attention, but the defense rotates effectively. Steph recognizes the developing play, anticipates the passing lane, and intercepts a bad pass.</p>
+<p>Steph gets credited with the steal.</p>
+<p>If that steal leads to a fast break and an easy basket, the possession contributes positively to the team's scoring margin while both Steph and Draymond are on the floor. Their plus-minus numbers reflect that change in score, but they don't tell us how much each player actually contributed to creating the turnover.</p>
+<p>And what about Draymond?</p>
+<p>He didn't record the steal. He didn't block a shot. He might not have even touched the ball. Yet his positioning, defensive awareness, and influence on SGA's decision-making may have played a significant role in how that entire possession unfolded.</p>
+<p>Sure, lineup-based defensive ratings and other impact metrics might capture some of that value over time. But they don't necessarily tell us how much Green's presence influenced that particular play or how much easier he made Steph's defensive assignment.</p>
+<p>So where does that value show up?</p>
+<p>That's what I'm interested in figuring out.</p>
+<p>I understand that quantifying this level of influence is incredibly difficult. But I believe it's possible to develop better ways of measuring how a player's offensive and defensive effectiveness influences the performance of the teammates around them.</p>
+<p>And I believe this type of analysis can lead to a much more accurate understanding of a player's true value.</p>
+<p>It would allow us to go beyond simply asking what a player produces individually and start asking how much better, or worse, the team performs because of that player's presence and actions.</p>
+<p>Of course, watching film remains essential. But imagine being able to identify and quantify many of these contributions through data without having to spend countless hours manually reviewing every possession just to recognize patterns that traditional statistics overlook.</p>
+<p>That could fundamentally change how we evaluate players.</p>
+<p>Because when you're building a basketball team, it's not just about collecting talent. It's about fit. It's about finding the right players for the system, the style of basketball you're trying to play, and, most importantly, the players already on your roster.</p>
+</section>
+<figure class="art essay-art"><img alt="Editorial portrait of a Phoenix basketball player with black-and-white photography and orange sunburst graphics" loading="lazy" src="assets/images/booker-suns.png"/></figure>
+<section class="chapter" id="contextual-value"><h2>The economics of fit</h2>
+<p>And that brings me to another important component of my philosophy: the relationship between player production and monetary value.</p>
+<p>In other words, what are you actually getting for what you're paying?</p>
+<p>Just because a player isn't lighting up the box score doesn't necessarily mean he's failing to live up to his contract. And the opposite is equally true. A player putting up impressive individual numbers isn't automatically providing value proportional to what his team is paying him.</p>
+<p>This is where I think about the old Moneyball concept of identifying undervalued and overvalued players.</p>
+<p>But I want to take that idea a little further.</p>
+<p>I'm not necessarily interested in identifying players who are universally undervalued or overvalued across the league. I'm interested in identifying players who are undervalued or overvalued relative to a specific team's system, roster construction, and style of basketball.</p>
+<p>A player who produces relatively unimpressive numbers on one team could turn out to be an absolute steal for another team because his particular skill set complements what that team already has.</p>
+<p>That's where I believe tremendous value can be found.</p>
+<p>But how do you identify those players?</p>
+<p>You can't simply look at the box score or compare their salaries and expect to understand that relationship. You have to evaluate the player's production, the context in which that production occurs, and the cost associated with acquiring that production.</p>
+<p>And the production itself needs to be measured more comprehensively.</p>
+<p>Christopher E. Baker and Stephen M. Shea, in their book Basketball Analytics, discuss what they call bottom-up and top-down approaches to measuring player value. These approaches provide different perspectives on a player's contribution, whether we're examining individual actions and events or evaluating how those contributions translate into broader team outcomes.</p>
+<p>I believe combining these perspectives is essential to developing more complete player evaluations.</p>
+<p>Now, take those evaluations and connect them to a team's salary cap, existing contracts, financial flexibility, and the restrictions associated with acquiring players through trades and free agency.</p>
+<p>That's when things start getting really interesting.</p>
+</section>
+<section class="chapter" id="prediction"><h2>Predicting contribution</h2>
+<p>And this leads directly into another area I want to explore: predicting how successful a particular player will be within a specific team.</p>
+<p>Here's an example.</p>
+<p>Let's say there's a player on the market who's an efficient three-point shooter and an excellent on-ball defender. On paper, that sounds like an incredible asset for just about any basketball team.</p>
+<p>But what if the team considering him is already one of the most efficient three-point shooting teams in the league and desperately needs to improve defensively?</p>
+<p>Naturally, they might target this player because he provides something they need defensively while also complementing something they already do well offensively.</p>
+<p>Makes sense, right?</p>
+<p>But let's say acquiring that player comes with a significant financial commitment. Maybe his contract pushes the team deeper into first-apron territory, closer to the second apron, where additional roster-building restrictions become increasingly consequential. Depending on how the acquisition is structured, the team might also face hard-cap limitations.</p>
+<p>Now we're talking about a costly decision.</p>
+<p>That player had better be worth it.</p>
+<p>And maybe your analysis predicts that he will be. But how accurate is that prediction? More importantly, how does his projected impact compare to other players on the market who might be cheaper or even more expensive but provide a different combination of skills?</p>
+<p>For example, what if another available player is also an efficient three-point shooter? He's not an elite on-ball defender, but he's above average defensively and a significantly better rebounder relative to his position.</p>
+<p>Now you've got two players who both appear to make your team better, but in different ways.</p>
+<p>One provides elite perimeter defense. The other gives you respectable defense, strong shooting, and a substantial advantage on the glass.</p>
+<p>Which one actually improves your team's chances of winning more games?</p>
+<p>And when you factor in their salaries, the team's existing roster, and the financial restrictions associated with acquiring either player, which one represents the better overall value?</p>
+<p>That's the question I want to be able to answer with greater accuracy.</p>
+<p>Because the answer isn't necessarily the player with the better individual statistics, the more recognizable name, or even the better overall talent level.</p>
+<p>It's the player whose specific contributions are projected to generate the greatest improvement in the team's performance relative to the resources required to acquire him.</p>
+<p>That's a completely different way of looking at player value.</p>
+<p>My goal is to develop metrics and predictive models that can help answer these questions. But doing that effectively requires the more advanced player-impact measurements I discussed earlier.</p>
+<p>If we can better understand how individual players influence the actions, decisions, and effectiveness of their teammates, then we can begin building models that predict how those same players might perform in entirely different team environments.</p>
+<p>Of course, those predictions will never be perfect. Basketball has far too many variables, and player performance is influenced by more than just measurable skill sets. Coaching, chemistry, roles, injuries, matchups, and even the decisions players make from possession to possession can change everything.</p>
+<p>But that's precisely why I believe there's so much opportunity in this type of analysis.</p>
+<p>Ideally, this would involve proprietary, team-specific analytical models designed around an organization's roster, playing style, and competitive objectives. Attempting to develop that same level of detailed analysis for every team in the league would be an enormous undertaking.</p>
+<p>However, with advancements in technology, particularly spatial tracking, player-tracking systems, and the growing ability to collect more detailed bottom-up measurements, I believe we're getting closer to making this type of work more practical and scalable.</p>
+<p>We can now capture aspects of the game that were once incredibly difficult to measure. Player movement, defensive positioning, spacing, off-ball activity, and the interactions between players can all provide valuable information about what's actually happening on the floor.</p>
+<p>But having access to more data is only part of the equation.</p>
+<p>What matters just as much is how we interpret that data, the questions we choose to ask, and the philosophy guiding our analysis.</p>
+</section>
+<section class="chapter" id="closing-thought"><h2>Why this matters</h2>
+<p>And ultimately, that's what this portfolio is about.</p>
+<p>It's about how I see the game of basketball, how I understand team success, and how I want to use data science to challenge some of the conventional ways we evaluate player performance.</p>
+<p>Basketball is an incredibly fluid game. Every action is connected to another, and every decision is influenced by a multitude of variables. The game is constantly evolving from one possession to the next, and understanding those relationships requires us to look beyond the obvious.</p>
+<p>There's a tremendous amount to account for, and I recognize just how challenging it will be to measure all of it accurately.</p>
+<p>But that's also what makes this work so fascinating to me.</p>
+<p>I don't just want to know what happened on the basketball court. I want to understand why it happened, who actually influenced it, and how much their influence contributed to the outcome.</p>
+<p>Because to me, that's where the true value of a basketball player begins to reveal itself.</p>
+<p>And with attention to detail, focus, hard work, and dedication, greatness is destined!</p>
+<p>R.I.P. to the legend, Kobe Bryant and God Bless.</p>
+</section>
+<p class="essay-end"><a href="index.html">← Back to the portfolio</a></p>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <span>© <span data-year>2026</span> Myles Magee · Not affiliated with the NBA or its teams</span>
     <nav aria-label="Social links">
+      <a href="https://github.com/mylesanalytics" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/mylesmagee711/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://medium.com/@mylesmagee" target="_blank" rel="noopener noreferrer">Medium</a>
       <a href="https://x.com/_mylesmagee" target="_blank" rel="noopener noreferrer">X</a>
     </nav>
@@ -165,4 +142,3 @@
 </footer>
 </body>
 </html>
-
